@@ -306,6 +306,58 @@ form .fsub{color:var(--texto-suave);font-weight:300;font-size:.92rem;margin-top:
 @media(max-width:520px){.duo{grid-template-columns:1fr}}
 form .btn{width:100%;justify-content:center;margin-top:24px;font-size:.9rem;padding:17px}
 
+/* ---------- calendário interativo ---------- */
+.cal{
+  margin-top:18px;border:1.5px solid var(--creme-3);border-radius:18px;
+  background:linear-gradient(180deg,var(--branco),var(--creme));
+  padding:18px 16px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+}
+.cal-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.cal-mes{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:700;color:var(--vinho);text-transform:capitalize;line-height:1}
+.cal-nav{
+  width:38px;height:38px;flex:none;border-radius:50%;border:1.5px solid var(--pink-soft);background:var(--branco);
+  color:var(--pink);font-size:1.05rem;display:grid;place-items:center;cursor:pointer;
+  transition:all .3s ease;font-family:'Jost',sans-serif;
+}
+.cal-nav:hover:not(:disabled){background:var(--pink);color:#fff;transform:scale(1.08)}
+.cal-nav:disabled{opacity:.28;cursor:default}
+.cal-semana,.cal-dias{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-semana span{
+  text-align:center;font-size:.6rem;font-weight:600;letter-spacing:.12em;color:var(--texto-suave);
+  text-transform:uppercase;padding:4px 0;
+}
+.cal-dia{
+  aspect-ratio:1;border:none;border-radius:12px;background:transparent;cursor:pointer;
+  font-family:'Jost',sans-serif;font-size:.92rem;font-weight:500;color:var(--texto);
+  display:grid;place-items:center;position:relative;
+  transition:background .25s ease,color .25s ease,transform .25s ease,box-shadow .25s ease;
+}
+.cal-dia:not(:disabled):hover{background:var(--pink-soft);color:var(--vinho);transform:translateY(-2px)}
+.cal-dia.hoje{box-shadow:inset 0 0 0 1.5px var(--dourado);font-weight:600;color:var(--vinho)}
+.cal-dia.sel{
+  background:linear-gradient(120deg,var(--pink),#D6336C);color:#fff;font-weight:600;
+  box-shadow:0 10px 20px -8px rgba(232,67,125,.65);transform:scale(1.06);
+}
+.cal-dia:disabled{cursor:default}
+.cal-dia.passado{color:#C9B8BF;opacity:.55}
+.cal-dia.fechado{color:#C9B8BF;text-decoration:line-through;text-decoration-color:rgba(232,67,125,.55);opacity:.6}
+.cal-dia.vazio{background:transparent;pointer-events:none}
+.cal-escolhido{
+  margin-top:13px;background:rgba(232,67,125,.08);border:1px dashed rgba(232,67,125,.45);
+  border-radius:12px;padding:10px 14px;font-size:.9rem;color:var(--vinho-2);text-align:center;
+}
+.cal-escolhido b{color:var(--vinho);text-transform:capitalize}
+.cal-legenda{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;justify-content:center}
+.cal-legenda span{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;color:var(--texto-suave);letter-spacing:.04em}
+.cal-legenda i{width:11px;height:11px;border-radius:4px;flex:none}
+.cal-legenda .lg-livre i{background:var(--pink-soft)}
+.cal-legenda .lg-sel i{background:linear-gradient(120deg,var(--pink),#D6336C)}
+.cal-legenda .lg-hoje i{background:var(--branco);box-shadow:inset 0 0 0 1.5px var(--dourado)}
+.cal-legenda .lg-fech i{background:var(--creme-3)}
+.cal-nota{margin-top:11px;font-size:.8rem;font-weight:300;color:var(--texto-suave);text-align:center;line-height:1.55}
+.cal.erro{animation:calShake .45s ease;border-color:var(--pink)}
+@keyframes calShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
 /* ---------- rodapé ---------- */
 footer{background:var(--vinho);color:var(--creme);padding:64px clamp(18px,5vw,60px) 34px;position:relative;z-index:1;overflow:hidden}
 footer .fwrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:40px}
@@ -536,7 +588,7 @@ footer .copy{max-width:1200px;margin:44px auto 0;padding-top:22px;border-top:1px
       <h2>Garanta seu <em>horário</em></h2>
       <p class="lead">Sem baixar aplicativo e sem cadastro: você preenche, confere e a mensagem chega prontinha no meu WhatsApp.</p>
       <div class="passos">
-        <div class="passo"><span class="n">1</span><div><h4>Preencha o formulário</h4><p>Escolha o serviço, o dia e o horário que combinam com a sua rotina.</p></div></div>
+        <div class="passo"><span class="n">1</span><div><h4>Escolha o dia no calendário</h4><p>Toque no dia que combina com a sua rotina e complete o serviço e o horário no formulário.</p></div></div>
         <div class="passo"><span class="n">2</span><div><h4>Confirme no WhatsApp</h4><p>A mensagem é montada automaticamente — é só apertar enviar.</p></div></div>
         <div class="passo"><span class="n">3</span><div><h4>Receba a confirmação</h4><p>Eu confirmo seu horário e te espero na Rua das Tulipas, em Iguaba Grande. ✦</p></div></div>
       </div>
@@ -559,15 +611,28 @@ footer .copy{max-width:1200px;margin:44px auto 0;padding-top:22px;border-top:1px
           <option>Outro / Quero uma avaliação</option>
         </select>
       </div>
-      <div class="duo">
-        <div class="campo">
-          <label for="data">Dia preferido</label>
-          <input type="date" id="data" required>
+      <!-- Calendário interativo: a cliente escolhe o dia tocando nele -->
+      <div class="cal" id="calendario">
+        <div class="cal-top">
+          <button type="button" class="cal-nav" id="calPrev" aria-label="Mês anterior">‹</button>
+          <span class="cal-mes" id="calMes"></span>
+          <button type="button" class="cal-nav" id="calNext" aria-label="Próximo mês">›</button>
         </div>
-        <div class="campo">
-          <label for="hora">Horário</label>
-          <input type="time" id="hora" required>
+        <div class="cal-semana"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+        <div class="cal-dias" id="calDias"></div>
+        <div class="cal-escolhido" id="calEscolhido">Toque em um dia pra escolher ✦</div>
+        <div class="cal-legenda">
+          <span class="lg-livre"><i></i>Disponível</span>
+          <span class="lg-sel"><i></i>Seu dia</span>
+          <span class="lg-hoje"><i></i>Hoje</span>
+          <span class="lg-fech"><i></i>Indisponível</span>
         </div>
+        <p class="cal-nota">A confirmação do dia e do horário é feita pela Lavínia com você no WhatsApp. ✦</p>
+      </div>
+      <input type="hidden" id="data">
+      <div class="campo">
+        <label for="hora">Horário preferido</label>
+        <input type="time" id="hora" required>
       </div>
       <div class="campo">
         <label for="obs">Observação (opcional)</label>
@@ -674,12 +739,72 @@ document.querySelectorAll('[data-servico]').forEach(btn => {
   });
 });
 
+// ===== Calendário interativo =====
+// AGENDA DA LAVÍNIA: quando ela passar os dias em que NÃO atende,
+// é só adicionar as datas na lista abaixo, no formato 'AAAA-MM-DD'
+// (ano-mês-dia), uma por linha, entre aspas e com vírgula no fim.
+// Exemplo: '2027-01-01',
+const DIAS_FECHADOS = [
+  // nenhum dia fechado por enquanto — a Lavínia ainda vai passar a agenda
+];
+const calEl = document.getElementById('calendario');
+const calDiasEl = document.getElementById('calDias');
+const calMesEl = document.getElementById('calMes');
+const calEscolhidoEl = document.getElementById('calEscolhido');
+const calPrevBtn = document.getElementById('calPrev');
+const calNextBtn = document.getElementById('calNext');
+const inputData = document.getElementById('data');
+const hojeCal = new Date(); hojeCal.setHours(0, 0, 0, 0);
+const mesAtualCal = new Date(hojeCal.getFullYear(), hojeCal.getMonth(), 1);
+const mesMaxCal = new Date(hojeCal.getFullYear(), hojeCal.getMonth() + 2, 1); // navega até 2 meses à frente
+let mesVisivel = new Date(mesAtualCal);
+const isoLocal = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function renderCal(){
+  const ano = mesVisivel.getFullYear(), mes = mesVisivel.getMonth();
+  calMesEl.textContent = mesVisivel.toLocaleDateString('pt-BR', {month: 'long', year: 'numeric'});
+  calPrevBtn.disabled = mesVisivel <= mesAtualCal;
+  calNextBtn.disabled = mesVisivel >= mesMaxCal;
+  const primeiroDia = new Date(ano, mes, 1).getDay(); // 0 = domingo
+  const totalDias = new Date(ano, mes + 1, 0).getDate();
+  let html = '';
+  for (let i = 0; i < primeiroDia; i++) html += '<span class="cal-dia vazio"></span>';
+  for (let d = 1; d <= totalDias; d++){
+    const data = new Date(ano, mes, d), iso = isoLocal(data);
+    let cls = 'cal-dia', attrs = '';
+    if (data.getTime() === hojeCal.getTime()) cls += ' hoje';
+    if (data < hojeCal) { cls += ' passado'; attrs = 'disabled'; }
+    else if (DIAS_FECHADOS.includes(iso)) { cls += ' fechado'; attrs = 'disabled'; }
+    if (inputData.value === iso) cls += ' sel';
+    html += `<button type="button" class="${cls}" data-iso="${iso}" ${attrs}>${d}</button>`;
+  }
+  calDiasEl.innerHTML = html;
+}
+calDiasEl.addEventListener('click', e => {
+  const btn = e.target.closest('.cal-dia[data-iso]');
+  if (!btn || btn.disabled) return;
+  inputData.value = btn.dataset.iso;
+  const [a, m, d] = btn.dataset.iso.split('-').map(Number);
+  const extenso = new Date(a, m - 1, d).toLocaleDateString('pt-BR', {weekday: 'long', day: 'numeric', month: 'long'});
+  calEscolhidoEl.innerHTML = `Dia escolhido: <b>${extenso}</b> ✦`;
+  calEl.classList.remove('erro');
+  renderCal();
+});
+calPrevBtn.addEventListener('click', () => { mesVisivel = new Date(mesVisivel.getFullYear(), mesVisivel.getMonth() - 1, 1); renderCal(); });
+calNextBtn.addEventListener('click', () => { mesVisivel = new Date(mesVisivel.getFullYear(), mesVisivel.getMonth() + 1, 1); renderCal(); });
+renderCal();
+
 // Formulário → WhatsApp
 document.getElementById('formAgenda').addEventListener('submit', e => {
   e.preventDefault();
   const nome = document.getElementById('nome').value.trim();
   const servico = selServico.value;
   const data = document.getElementById('data').value;
+  if (!data) {
+    calEl.classList.remove('erro'); void calEl.offsetWidth; calEl.classList.add('erro');
+    calEscolhidoEl.innerHTML = 'Escolha um dia no calendário pra continuar ✦';
+    calEl.scrollIntoView({behavior: 'smooth', block: 'center'});
+    return;
+  }
   const hora = document.getElementById('hora').value;
   const obs = document.getElementById('obs').value.trim();
   const dataBR = data ? data.split('-').reverse().join('/') : '';
